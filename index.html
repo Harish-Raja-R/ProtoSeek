@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProtoSeek · Internet standards explorer</title>
+<link rel="preload" href="/static/satellite.png" as="image">
+<link rel="stylesheet" href="/static/site.css?v=3">
+<script defer src="/static/site.js?v=3"></script>
+<script defer src="/static/field.js?v=3"></script>
+</head><body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 36 36"><g stroke="currentColor" fill="none" stroke-width="2.4" transform="rotate(-38 18 18)"><circle cx="18" cy="18" r="11"/><ellipse cx="18" cy="18" rx="20" ry="5"/></g><circle cx="27" cy="5" r="3.6" fill="#ff6b27"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+<symbol id="filter" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3c5 0 7-12 12-12h3m-3-3 3 3-3 3"/></symbol>
+<symbol id="history" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-3v5l4 2"/></symbol>
+<symbol id="charticon" viewBox="0 0 24 24"><path d="M4 20h16M6 16V9m6 7V4m6 12v-5"/></symbol>
+</defs></svg>
+<div id="loader" role="status"><svg class="logo"><use href="#logo"/></svg><div>ProtoSeek</div><small>Connecting to index</small></div>
+<header><a class="brand" href="/"><svg class="logo"><use href="#logo"/></svg>ProtoSeek</a>
+<nav><button id="home" class="active"><svg><use href="#search"/></svg>Explore</button><button data-open="research"><svg><use href="#charticon"/></svg>Research</button><button data-open="saved"><svg><use href="#bookmark"/></svg>Saved <span id="count"></span></button></nav>
+<div class="tools"><button data-open="recent" title="Recent searches" aria-label="Recent searches"><svg><use href="#history"/></svg></button><button id="theme" title="Switch color theme" aria-label="Switch color theme">◐</button></div></header>
+<main>
+<section id="hero">
+<div id="scene">
+<div id="sky">
+<svg viewBox="0 0 1000 300" class="routes" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="1">
+<ellipse cx="500" cy="150" rx="428" ry="85" transform="rotate(-9 500 150)" stroke-dasharray="4 5"/>
+<ellipse cx="500" cy="150" rx="365" ry="106" transform="rotate(13 500 150)"/>
+<ellipse cx="500" cy="150" rx="475" ry="55" transform="rotate(3 500 150)" opacity=".5"/>
+<circle cx="500" cy="150" r="144" stroke-dasharray="2 6"/></g>
+<g fill="#ff691d"><circle r="5"><animateMotion dur="16s" repeatCount="indefinite" path="M 77,217 a 428 85 -9 1 1 846 -134 a 428 85 -9 1 1 -846 134"/></circle>
+<circle r="3.5"><animateMotion dur="13s" repeatCount="indefinite" path="M856 232 a365 106 13 1 1 -712 -164 a365 106 13 1 1 712 164"/></circle></g>
+</svg>
+<div id="sat"><img src="/static/satellite.png" alt="Engraved blue satellite with a large radio dish" draggable="false"><i></i></div>
+<button class="pin p1" data-search="RFC 9000">QUIC <small>9000</small></button>
+<button class="pin p2" data-search="RFC 8446">TLS <small>8446</small></button>
+<button class="pin p3" data-search="RFC 9110">HTTP <small>9110</small></button>
+<button class="pin p4" data-search="RFC 9293">TCP <small>9293</small></button>
+</div>
+<canvas id="field" hidden></canvas></div>
+<h1>Explore internet <em>standards</em></h1>
+<p id="lead">Search <strong id="corpus">the RFC collection</strong> by protocol, number, or question.</p>
+</section>
+<div class="searchWrap">
+<form id="searchbox"><svg><use href="#search"/></svg>
+<input id="q" required type="search" placeholder="What do you want to explore?" autocomplete="off" maxlength="512" aria-label="Search RFCs">
+<kbd>/</kbd>
+<button type="button" id="filters" data-open="options" title="Search settings" aria-label="Search settings"><svg><use href="#filter"/></svg></button>
+<button type="submit" aria-label="Search" class="primary"><svg><use href="#arrow"/></svg></button></form>
+<div id="examples"><button id="shuffle" title="More suggestions" aria-label="More suggestions"><svg><use href="#shuffle"/></svg></button></div>
+</div>
+<section id="workspace" hidden><div id="worktop"><button id="back">← Explore</button><button id="compare">Compare rankings</button><button data-open="options" id="currentMethod"></button></div>
+<div id="notice" role="status"></div><div id="comparison" hidden></div><div id="results"></div></section>
+</main>
+<footer><div><i></i><span id="mode">Index</span></div><div class="visual"><button id="visual">Orbit view ⇄</button><button id="motion" aria-label="Pause animation">Ⅱ</button></div><a href="/docs">API docs ↗</a></footer>
+<dialog id="drawer"><div class="title"><h2 id="panelName"></h2><button id="close" aria-label="Close">×</button></div>
+<div id="saved" hidden></div><div id="recent" hidden></div>
+<div id="options" hidden>
+<label>Retrieval method<select id="method"></select></label><p id="hint"></p>
+<label>Publication status<select id="status"><option value="">All statuses</option></select></label>
+<label>Published since<input type="number" id="since" min="1969" max="2100" placeholder="Any year"></label>
+<label>Candidate depth<select id="depth"><option>20</option><option selected>50</option><option>100</option><option>200</option></select></label>
+<label><input type="checkbox" id="current"> Hide obsoleted RFCs</label>
+<div class="actions"><button id="reset">Reset</button><button id="apply" class="primary">Apply settings</button></div></div>
+<div id="research" hidden><p>Compare nDCG@10 on 1,511 version queries across 9,852 RFC titles and abstracts. Higher scores mean current successors ranked closer to the top.</p><div id="chart"></div>
+<a href="https://huggingface.co/datasets/hatoum/supersede-rfc">View benchmark ↗</a>
+<h3>Inside the tuned hybrid</h3>
+<ol><li>BM25 matches literal terms. SPLADE adds learned vocabulary associations.</li><li>Reciprocal ranks combine both lists with 75% weight on SPLADE.</li><li>ColBERTv2 compares query and passage tokens in the top 20. Its rank gets 75% of the final weight.</li></ol>
+<button data-search="What is QUIC connection migration?" class="primary">Try a protocol question →</button></div>
+</dialog></body></html>

@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ProtoSeek · Hosted API</title>
+<style>body{max-width:720px;margin:6vh auto;padding:20px;color:#141d32;background:#f9f9f5;font:17px/1.65 system-ui}a{color:#224ce8}code{overflow-wrap:anywhere}h1,h2{line-height:1.2;letter-spacing:-.04em}</style>
+<a href="/">← ProtoSeek</a><h1>Catalog API</h1>
+<p>Search the titles and available abstracts of 9,886 RFCs. The hosted edition uses INT8 model weights and quantized ColBERT document vectors for serverless inference. Tokenization and rankings can differ from the local research implementation. The Research panel shows the original offline benchmark.</p>
+<p><a href="/api/info"><code>GET /api/info</code></a> lists methods, publication statuses and the snapshot hash.</p>
+<p><a href="/api/search?q=QUIC&amp;method=bm25"><code>GET /api/search?q=QUIC&amp;method=bm25</code></a> returns ranked documents and score evidence. Parameters include q (1–512 characters), method, k (1–50), depth (10–200), current (true to hide obsoleted RFCs), since (year) and status. Numeric RFC queries use direct lookup.</p>
+<p>Queries go to hosted functions and may appear in request logs. Avoid sensitive input. Bookmarks and recent searches stay in this browser.</p>
+<h2>Sources and credits</h2>
+<p>Noncommercial research demonstration. Catalog metadata and abstracts from the <a href="https://www.rfc-editor.org/rfc-index.xml">RFC Editor</a>. Individual records link to the original RFCs, subject to the <a href="https://trustee.ietf.org/license-info/">IETF Trust provisions</a>.</p>
+<p>Quantized adaptations of <a href="https://huggingface.co/naver/splade-cocondenser-ensembledistil">NAVER SPLADE</a> under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> and <a href="https://huggingface.co/colbert-ir/colbertv2.0">ColBERTv2</a> under MIT. Inference via ONNX Runtime. Benchmark annotations from Carl Hatoum’s <a href="https://huggingface.co/datasets/hatoum/supersede-rfc">Supersede-Bench</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</html>

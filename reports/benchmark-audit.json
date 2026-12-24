@@ -1,0 +1,17 @@
+{
+  "snapshot": {
+    "mode": "benchmark",
+    "rows": 9852,
+    "sha256": "277374d09653ddfa34295005d0441d5fe34d27b3f65fd535fc059ae3954b2562",
+    "metadata_fallback": []
+  },
+  "index_sha256": "2ed2583b98573ef069bc08897ddd75176d0a8eac6129c2bcd4add077222684da",
+  "dimensions": [
+    9852,
+    30522
+  ],
+  "nonzero": 1241836,
+  "mean_terms": 126.04912708079577,
+  "empty_rows": 0,
+  "size_bytes": 10058037
+}

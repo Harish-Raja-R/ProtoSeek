@@ -1,0 +1,11 @@
+.venv/
+.base/
+data/
+__pycache__/
+.pytest_cache/
+.DS_Store
+reports/*/*.jsonl
+
+tmp/
+output/*.zip
+.netlify

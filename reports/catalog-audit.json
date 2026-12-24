@@ -1,0 +1,17 @@
+{
+  "snapshot": {
+    "mode": "catalog",
+    "rows": 9886,
+    "sha256": "55c1d4e9c3988cc22504e18e2ee135934bdfaa04089447c1a2c79a59402a26f9",
+    "metadata_fallback": []
+  },
+  "index_sha256": "7013c19fef22b0c6c7affa20bd52a3055401557543c28d6e5cda6ef241a79bf8",
+  "dimensions": [
+    9886,
+    30522
+  ],
+  "nonzero": 1246595,
+  "mean_terms": 126.09700586688245,
+  "empty_rows": 0,
+  "size_bytes": 10096109
+}
